@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components.css"><meta charset="utf-8"><title>DataTable</title>
+<style>body{margin:0;padding:20px;background:var(--surface-page);} </style></head>
+<body class="ts-root">
+
+<div class="ts-table-card" style="margin-bottom:var(--space-4)">
+  <div class="ts-table-card__head"><div><h2 class="ts-table-card__title">Hóa Đơn Mới Nhất Trong Ngày</h2><p class="ts-table-card__desc">Danh sách các bill vừa thanh toán hoặc đang dịch vụ</p></div><a class="ts-link" href="#">Quản lý tất cả đơn hàng<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+  <table class="ts-table"><thead><tr><th>Mã hóa đơn</th><th>Khách hàng</th><th>Thời gian</th><th>Trạng thái</th><th style="text-align:right">Tổng tiền</th><th style="text-align:right">Thao tác</th></tr></thead>
+  <tbody>
+   <tr><td><b>HD-0318</b></td><td>Nguyễn Thị Lan</td><td class="is-muted">10:42</td><td><span class="ts-badge ts-badge--success">Đã thanh toán</span></td><td class="is-num">450.000 đ</td><td style="text-align:right"><button class="ts-btn ts-btn--secondary ts-btn--sm">Xem</button></td></tr>
+   <tr><td><b>HD-0319</b></td><td>Trần Minh Thư</td><td class="is-muted">11:05</td><td><span class="ts-badge ts-badge--warning">Đang phục vụ</span></td><td class="is-num">1.250.000 đ</td><td style="text-align:right"><button class="ts-btn ts-btn--primary ts-btn--sm">Thanh toán</button></td></tr>
+   <tr><td><b>HD-0320</b></td><td>Lê Hoàng Anh</td><td class="is-muted">11:20</td><td><span class="ts-badge ts-badge--danger">Đã hủy</span></td><td class="is-num">0 đ</td><td style="text-align:right"><button class="ts-btn ts-btn--secondary ts-btn--sm">Xem</button></td></tr>
+  </tbody></table>
+</div>
+<div class="ts-table-card">
+  <table class="ts-table"><thead><tr><th>Mã hóa đơn</th><th>Khách hàng</th><th>Thời gian</th><th>Trạng thái</th><th style="text-align:right">Tổng tiền</th></tr></thead>
+  <tbody><tr><td colspan="5" class="ts-table__empty">Chưa có hóa đơn nào phát sinh trong ngày hôm nay.</td></tr></tbody></table>
+</div>
+</body>
+</html>

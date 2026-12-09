@@ -1,0 +1,75 @@
+/* THESTORY CRM — design tokens. Nguồn: tokens.json. Import file này TRƯỚC components.css */
+:root {
+  /* color */
+  --surface-page: #f8fafc;  /* Nền vùng nội dung chính (bên phải sidebar), mọi page và subpage. */
+  --surface: #ffffff;  /* Nền card, sidebar, modal, ô input, nút secondary. */
+  --surface-subtle: #f1f5f9;  /* Header bảng, mục menu đang chọn, hover hàng bảng / mục menu. */
+  --border: #cbd5e1;  /* Viền card, đường kẻ hàng bảng, divider trong card: 1px slim border rõ ràng, dễ nhìn */
+  --border-control: #94a3b8;  /* Viền input, select, nút secondary */
+  --ink: #0f172a;  /* Tiêu đề, số KPI, chữ chính trên surface, surface-page, surface-subtle. */
+  --ink-secondary: #475569;  /* Mục menu sidebar, label card, header bảng, chữ phụ đậm. Đọc được trên mọi surface. */
+  --ink-muted: #64748b;  /* Mô tả phụ, caption, nhãn nhóm menu (VẬN HÀNH…), placeholder, empty state. Chỉ dùng trên surface và surface-page (không trên surface-subtle). */
+  --primary: #2563eb;  /* MÀU HÀNH ĐỘNG DUY NHẤT: nền nút primary, link (Chi tiết >, Xem tất cả >), eyebrow, icon menu đang chọn, focus ring. */
+  --primary-hover: #1d4ed8;  /* Nút primary khi hover; chữ link khi hover; chữ trên primary-soft. */
+  --primary-pressed: #1e40af;  /* Nút primary khi nhấn (active). */
+  --primary-soft: #eff6ff;  /* Nền chip icon xanh, badge thông tin, hàng bảng đang chọn. */
+  --on-primary: #ffffff;  /* Chữ và icon trên primary, primary-hover, danger và mọi ô icon màu đặc. */
+  --success: #059669;  /* Nền ô icon module Khách hàng, icon tăng trưởng. Không dùng làm màu chữ trên nền trắng. */
+  --success-soft: #ecfdf5;  /* Nền chip icon doanh thu, badge Đã thanh toán. */
+  --success-text: #047857;  /* Chữ badge Đã thanh toán / Đang mở ca trên success-soft và surface. */
+  --warning: #d97706;  /* Icon cảnh báo (tồn kho thấp, chưa kết ca). */
+  --warning-soft: #fffbeb;  /* Nền badge Đang phục vụ / Chờ xử lý. */
+  --warning-text: #b45309;  /* Chữ badge Đang phục vụ / Chờ trên warning-soft. */
+  --danger: #dc2626;  /* Nền nút danger (Xóa, Hủy bill), icon lỗi. */
+  --danger-hover: #b91c1c;  /* Nút danger hover; chữ badge Đã hủy; chữ lỗi dưới input. */
+  --danger-soft: #fef2f2;  /* Nền badge Đã hủy, nền thông báo lỗi. */
+  --accent-violet: #7c3aed;  /* Chỉ cho ô icon module Booking / Sơ đồ ghế. Không dùng cho nút. */
+  --accent-violet-soft: #f5f3ff;  /* Nền chip icon Booking. */
+  --accent-violet-text: #6d28d9;  /* Chữ/icon trên accent-violet-soft. */
+  --neutral-strong: #1e293b;  /* Ô icon module Ca / Quỹ (Mở / Kết ca), avatar tenant ở đầu sidebar. */
+  --focus-ring: #2563eb;  /* Vòng focus 2px quanh mọi control khi focus bằng bàn phím (5.2:1 trên surface). */
+  /* shadow */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);  /* Mọi card (đi kèm viền border). */
+  --shadow-raised: 0 4px 12px rgba(15, 23, 42, 0.08);  /* Shortcut tile và card bấm được khi hover; dropdown. */
+  --shadow-modal: 0 20px 40px rgba(15, 23, 42, 0.18);  /* Modal, drawer. */
+  --shadow-primary: 0 1px 2px rgba(37, 99, 235, 0.30);  /* Nút primary. */
+  /* spacing */
+  --space-1: 4px;  /* Khoảng icon–chữ nhỏ, label–input. */
+  --space-1-5: 6px;
+  --space-2: 8px;  /* Khoảng icon–chữ trong nút và menu, gap giữa các nút. */
+  --space-2-5: 10px;
+  --space-3: 12px;  /* Padding dọc ô bảng, padding ngang nút md… gap trong shortcut tile. */
+  --space-3-5: 14px;
+  --space-4: 16px;  /* Padding ngang ô bảng, padding nút lg, gap các trường form. */
+  --space-5: 20px;  /* Padding card (mọi card), khoảng label–giá trị KPI. */
+  --space-6: 24px;  /* Gap giữa các card / khối trong page, padding header trang. */
+  --space-8: 32px;  /* Padding vùng nội dung chính, khoảng giữa các section lớn. */
+  --space-10: 40px;  /* Padding dọc empty state. */
+  /* radius */
+  --radius-sm: 6px;  /* Badge, checkbox, nút sm. */
+  --radius-md: 10px;  /* Nút md/lg, input, select, chip icon, mục menu. */
+  --radius-lg: 12px;  /* Shortcut tile, ô icon module, dropdown. */
+  --radius-xl: 16px;  /* Mọi card và khối nội dung, modal. */
+  --radius-full: 9999px;  /* Avatar, dot trạng thái. */
+  /* size */
+  --control-sm: 32px;  /* Nút/ô nhập trong bảng, toolbar lọc. */
+  --control-md: 40px;  /* Mặc định cho nút, input, select. */
+  --control-lg: 44px;  /* Nút hành động chính ở header trang (+ Tạo Hóa Đơn Mới). */
+  --icon-sm: 16px;  /* Icon trong nút sm, badge, link. */
+  --icon-md: 18px;  /* Icon menu sidebar, icon trong nút md/lg. */
+  --tile-icon: 36px;  /* Ô icon màu đặc trong shortcut tile; chip icon KPI. */
+  --sidebar-width: 240px;  /* Chiều rộng sidebar cố định. */
+  --content-max: 1280px;  /* Chiều rộng tối đa vùng nội dung. */
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page-title { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }  /* Tiêu đề trang, một lần mỗi page/subpage. */
+.section-title { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; }  /* Tiêu đề card lớn, khối bảng, modal. */
+.eyebrow { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }  /* Dòng nhỏ phía trên page-title, IN HOA, màu primary. */
+.card-label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }  /* Nhãn KPI card và tiêu đề khối nhỏ, IN HOA, màu ink-secondary. */
+.kpi-value { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }  /* Số KPI. Luôn tabular-nums; ký hiệu đ cách 1 khoảng. */
+.number { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }  /* Tiền và số lượng trong bảng, căn phải, tabular-nums. */
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }  /* Chữ mặc định: mô tả, ô bảng, input. */
+.body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }  /* Nhãn nút, mục menu, tên ô shortcut, link. */
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }  /* Mô tả dưới tên shortcut, helper text dưới input, thời gian. */
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }  /* Header cột bảng và nhãn nhóm menu sidebar, IN HOA. */

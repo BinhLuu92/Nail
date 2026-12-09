@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  beauty-app:
+    build:
+      context: .
+      args:
+        - NEXT_PUBLIC_APP_VERSION=v2.74.0-20261203_205052
+        - NEXT_PUBLIC_APP_TIMESTAMP=20261203_205052
+    container_name: beauty_app_9080
+    restart: always
+    ports:
+      - "9080:9080"
+    volumes:
+      - ./db:/app/db
+      - ./public/uploads:/app/public/uploads
+    environment:
+      - NEXT_PUBLIC_APP_VERSION=v2.74.0-20261203_205052
+      - NEXT_PUBLIC_APP_TIMESTAMP=20261203_205052
+      - NEXT_PUBLIC_SUPABASE_URL=https://beauty-crm.supabase.co
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJlYXV0eSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjIwMjAwMDAwMDB9.mock

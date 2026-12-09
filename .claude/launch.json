@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "thestory-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "3005"],
+      "port": 3005
+    },
+    {
+      "name": "thestory-dev-local-copy",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Administrator/AppData/Local/Temp/claude/Z--Beauty/714e249e-4469-4b61-9c0d-db50160e970a/scratchpad/app",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3006"
+      ],
+      "port": 3006
+    }
+  ]
+}

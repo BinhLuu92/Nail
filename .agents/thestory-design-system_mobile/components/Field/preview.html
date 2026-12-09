@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components.css"><meta charset="utf-8"><title>Field</title>
+<style>body{margin:0;padding:20px;background:var(--surface-page);} </style></head>
+<body class="ts-root">
+
+<div class="ts-card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)">
+  <label class="ts-field"><span class="ts-field__label">Tên khách hàng<span class="req">*</span></span><input class="ts-input" placeholder="VD: Nguyễn Thị Lan"><span class="ts-field__help">Họ tên đầy đủ</span></label>
+  <label class="ts-field"><span class="ts-field__label">Hạng khách hàng</span><select class="ts-input"><option>Thành viên</option><option>VIP</option></select></label>
+  <label class="ts-field"><span class="ts-field__label">Số điện thoại<span class="req">*</span></span><input class="ts-input" value="09123" aria-invalid="true"><span class="ts-field__error">Số điện thoại phải có 10 chữ số</span></label>
+</div>
+</body>
+</html>

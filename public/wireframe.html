@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi" data-mau="xam" data-nhan="cham">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe Giao Diện Tổng Quan - Lumière Beauty & Spa</title>
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style type="text/tailwindcss">
+    @theme inline {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: rgba(79, 70, 229, 0.08);
+      --border-focus: #4f46e5;
+      --ring-focus: rgba(79, 70, 229, 0.15);
+      --bg-surface: #ffffff;
+      --bg-app: #f8fafc;
+      --border-main: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --brand-gold: #d4af37;
+    }
+    :root[data-mau="xam"] {
+      --primary: #27272a;
+      --primary-hover: #18181b;
+      --primary-light: rgba(39, 39, 42, 0.08);
+      --border-focus: #27272a;
+      --ring-focus: rgba(39, 39, 42, 0.15);
+      --brand-gold: #52525b;
+    }
+    :root:not([data-mau="xam"])[data-nhan="cham"] {
+      --primary: #4f46e5;
+      --brand-gold: #d4af37;
+    }
+    :root:not([data-mau="xam"])[data-nhan="ngoc"] {
+      --primary: #0d9488;
+      --brand-gold: #0d9488;
+    }
+    :root:not([data-mau="xam"])[data-nhan="cam"] {
+      --primary: #ea580c;
+      --brand-gold: #ea580c;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Wireframe Bar & Reason Styles */
+    .wf-bar {
+      position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 20px; height: 56px;
+      padding: 0 16px; overflow-x: auto; white-space: nowrap; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      color: #64748b; font-size: 13px; font-weight: 500; shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .wf-bar *, .wf-reason * { box-sizing: border-box; }
+    .wf-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .wf-label { font-weight: 600; color: #334155; font-size: 12px; text-transform: uppercase; tracking: wider; }
+    .wf-set { display: flex; align-items: center; gap: 2px; flex-shrink: 0; padding: 3px; border-radius: 8px; background: #f1f5f9; }
+    .wf-set a {
+      position: relative; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+      border-radius: 6px; color: #64748b; text-decoration: none; cursor: pointer; transition: all 0.15s; font-size: 13px;
+    }
+    .wf-set a:hover { color: #0f172a; }
+    .wf-set a[aria-current="page"] {
+      background: #ffffff; color: #0f172a; font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    [data-wf-param="v"] a[data-recommended]::after {
+      content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #4f46e5;
+    }
+    [data-wf-param="nhan"] a { padding: 0 8px; }
+    [data-wf-param="nhan"] i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    [data-wf-param="nhan"] a[data-value="cham"] i { background: #4f46e5; }
+    [data-wf-param="nhan"] a[data-value="ngoc"] i { background: #0d9488; }
+    [data-wf-param="nhan"] a[data-value="cam"] i { background: #ea580c; }
+
+    .wf-switch { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; color: #64748b; text-decoration: none; cursor: pointer; }
+    .wf-switch i { position: relative; width: 34px; height: 18px; border-radius: 9px; background: #cbd5e1; transition: background 0.15s; }
+    .wf-switch i::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform 0.15s;
+    }
+    .wf-switch[aria-checked="true"] i { background: #0f172a; }
+    .wf-switch[aria-checked="true"] i::after { transform: translateX(16px); }
+
+    .wf-menu { flex-shrink: 0; position: relative; }
+    .wf-menu summary { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 6px; cursor: pointer; list-style: none; background: #f1f5f9; }
+    .wf-menu summary::-webkit-details-marker { display: none; }
+    .wf-menu b { color: #0f172a; font-weight: 600; }
+    .wf-popover {
+      position: absolute; top: 100%; right: 0; margin-top: 4px; z-index: 110; display: grid; min-width: 160px; padding: 4px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .wf-popover a { display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 6px; color: #334155; text-decoration: none; font-size: 13px; }
+    .wf-popover a:hover, .wf-popover a[aria-current="page"] { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+
+    .wf-reason { border-bottom: 1px solid #e2e8f0; background: #fafafa; color: #334155; font-size: 13px; }
+    .wf-reason summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 42px; padding: 8px 16px; cursor: pointer; list-style: none; }
+    .wf-reason summary::-webkit-details-marker { display: none; }
+    .wf-reason-name { font-weight: 700; color: #0f172a; }
+    .wf-reason-tag { height: 20px; padding: 0 8px; border-radius: 10px; background: #e0e7ff; color: #4338ca; font-size: 11px; font-weight: 600; line-height: 20px; }
+    .wf-reason-why { flex: 1; color: #475569; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wf-reason-toggle { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #0f172a; margin-left: auto; }
+    .wf-reason-body { display: grid; gap: 16px; padding: 12px 16px 16px; border-top: 1px dashed #e2e8f0; }
+    .wf-reason-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .wf-reason h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #0f172a; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+    .wf-reason h3 i { width: 6px; height: 6px; border-radius: 50%; background: #64748b; }
+    .wf-reason h3 i[data-tone="uu"] { background: #16a34a; }
+    .wf-reason h3 i[data-tone="nhuoc"] { background: #d97706; }
+    .wf-reason ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+    .wf-reason-tips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pt: 8px; border-top: 1px solid #e2e8f0; }
+    .wf-reason-tips button {
+      display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid #cbd5e1;
+      border-radius: 6px; background: #ffffff; color: #0f172a; font-size: 12px; cursor: pointer;
+    }
+    .wf-reason-tips button:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    /* Numbering block */
+    [data-wf-block] { position: relative; }
+    [data-wf-block]::before {
+      content: attr(data-wf-block); position: absolute; top: 4px; left: 4px; z-index: 30;
+      display: grid; place-items: center; width: 18px; height: 18px; border-radius: 9px;
+      background: #0f172a; color: #ffffff; font-size: 10px; font-weight: 700;
+    }
+
+    body[data-frame="1"] .wf-bar, body[data-frame="1"] .wf-reason { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR TOOLBAR -->
+  <nav class="wf-bar" aria-label="Wireframe Toolbar">
+    <div class="wf-group">
+      <span class="wf-label">Phương án</span>
+      <span class="wf-set" data-wf-param="v">
+        <a data-value="a" title="A · Lưới Metric & Shortcuts (Khuyên dùng)" data-recommended>A</a>
+        <a data-value="b" title="B · Chia Đôi: Bill Vận Hành & Panel Totals">B</a>
+        <a data-value="c" title="C · Trung Tâm KPI & Phân Phối Tác Vụ">C</a>
+        <a data-value="d" title="D · Phương án A gọn chữ">D</a>
+        <a data-value="e" title="E · Phương án A tối ưu không lặp">E</a>
+      </span>
+    </div>
+
+    <a class="wf-switch" data-wf-toggle="mau" data-on="mau" data-off="xam" role="switch" title="Bật/Tắt Màu Nhấn">
+      <span>Màu</span> <i></i>
+    </a>
+
+    <span class="wf-set" data-wf-param="nhan" title="Màu Nhấn Gợi Ý">
+      <a data-value="cham" aria-label="Chàm"><i></i></a>
+      <a data-value="ngoc" aria-label="Xanh ngọc"><i></i></a>
+      <a data-value="cam" aria-label="Cam"><i></i></a>
+    </span>
+
+    <span class="wf-set" data-wf-param="kho">
+      <a data-value="desktop">Desktop</a>
+      <a data-value="mobile">Mobile</a>
+    </span>
+
+    <details class="wf-menu">
+      <summary><span>Trạng thái:</span> <b data-wf-current="tt">Có dữ liệu</b> <i data-lucide="chevron-down" class="w-4 h-4"></i></summary>
+      <div class="wf-popover" data-wf-param="tt">
+        <a data-value="du-lieu">Có dữ liệu</a>
+        <a data-value="dang-tai">Đang tải</a>
+        <a data-value="rong">Rỗng</a>
+        <a data-value="loi">Lỗi</a>
+      </div>
+    </details>
+  </nav>
+
+  <!-- REASON BOX -->
+  <details class="wf-reason" open data-wf-reason>
+    <summary>
+      <span class="wf-reason-name" id="wf-opt-name">A · Lưới Metric Cards & Shortcut Operations</span>
+      <span class="wf-reason-tag" id="wf-opt-tag">Khuyên dùng</span>
+      <span class="wf-reason-why" id="wf-opt-why">Tối ưu tốc độ quan sát chỉ số thu chi + thao tác 1-touch cho lễ tân và chủ tiệm.</span>
+      <span class="wf-reason-toggle"><span>Ưu, nhược</span> <i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+    </summary>
+    <div class="wf-reason-body">
+      <div class="wf-reason-cols">
+        <section>
+          <h3><i data-tone="uu"></i> Ưu điểm</h3>
+          <ul id="wf-opt-uu">
+            <li>Nổi bật ngay 3 chỉ số quan trọng: Doanh thu, Đơn chốt, Tồn quỹ.</li>
+            <li>Grid 9 icon trực quan ở Mobile và 4 Shortcut ở Desktop bấm cực nhanh.</li>
+            <li>Theo dõi song song Top Dịch vụ hot và Doanh số từng KTV.</li>
+          </ul>
+        </section>
+        <section>
+          <h3><i data-tone="nhuoc"></i> Nhược điểm / Đánh đổi</h3>
+          <ul id="wf-opt-nhuoc">
+            <li>Cần màn hình tối thiểu 1024px để hiển thị đẹp 2 cột performance ở Desktop.</li>
+          </ul>
+        </section>
+        <section>
+          <h3><i></i> Hợp khi nào</h3>
+          <p id="wf-opt-hop">Phù hợp nhất cho Spa vận hành hàng ngày cần kiểm tra doanh số và bán hàng nhanh.</p>
+        </section>
+      </div>
+      <div class="wf-reason-tips">
+        <h3>Gợi ý góp ý cho AI:</h3>
+        <button type="button" data-copy="Chọn phương án A làm chuẩn giao diện">Chép: "Chọn phương án A làm chuẩn giao diện"</button>
+        <button type="button" data-copy="Cho dải Doanh Thu nổi bật đậm màu hơn nữa">Chép: "Cho dải Doanh Thu nổi bật hơn"</button>
+        <button type="button" data-copy="Thêm ô tìm kiếm bill nhanh ở trên cùng">Chép: "Thêm ô tìm kiếm bill nhanh ở đầu trang"</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- MAIN WIREFRAME DISPLAY AREA -->
+  <main id="wf-design" class="min-h-screen p-4 md:p-6 max-w-7xl mx-auto">
+    <!-- CONTENT DYNAMICALLY INJECTED BY JAVASCRIPT BASED ON PARAMS -->
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const state = {
+      v: params.get("v") || "a",
+      mau: params.get("mau") || "xam",
+      nhan: params.get("nhan") || "cham",
+      kho: params.get("kho") || "desktop",
+      tt: params.get("tt") || "du-lieu"
+    };
+
+    document.body.dataset.v = state.v;
+    document.body.dataset.mau = state.mau;
+    document.body.dataset.nhan = state.nhan;
+    document.body.dataset.kho = state.kho;
+    document.body.dataset.tt = state.tt;
+
+    document.documentElement.setAttribute("data-mau", state.mau);
+    document.documentElement.setAttribute("data-nhan", state.nhan);
+
+    // Update nav links active states
+    document.querySelectorAll("[data-wf-param]").forEach(set => {
+      const paramKey = set.dataset.wfParam;
+      set.querySelectorAll("a").forEach(link => {
+        const val = link.dataset.value;
+        const newParams = new URLSearchParams({ ...state, [paramKey]: val });
+        link.href = `?${newParams.toString()}`;
+        if (state[paramKey] === val) {
+          link.setAttribute("aria-current", "page");
+          const label = document.querySelector(`[data-wf-current="${paramKey}"]`);
+          if (label) label.textContent = link.textContent.trim();
+        }
+      });
+    });
+
+    // Update color toggle
+    const toggleColor = document.querySelector("[data-wf-toggle='mau']");
+    if (toggleColor) {
+      const isMau = state.mau === "mau";
+      toggleColor.setAttribute("aria-checked", isMau);
+      const newParams = new URLSearchParams({ ...state, mau: isMau ? "xam" : "mau" });
+      toggleColor.href = `?${newParams.toString()}`;
+    }
+
+    // Reason Text Updating
+    const optionMeta = {
+      a: {
+        name: "A · Lưới Metric Cards & Shortcut Operations",
+        tag: "Khuyên dùng",
+        why: "Tối ưu tốc độ quan sát chỉ số thu chi + thao tác 1-touch cho lễ tân và chủ tiệm.",
+        uu: ["Nổi bật ngay 3 chỉ số quan trọng: Doanh thu, Đơn chốt, Tồn quỹ.", "Grid 9 tính năng trực quan trên Mobile.", "Theo dõi song song Top dịch vụ & Doanh số KTV."],
+        nhuoc: ["Cần màn hình >= 1024px để xem full 2 cột ở desktop."],
+        hop: "Phù hợp nhất cho Spa vận hành hàng ngày cần kiểm tra doanh số và bán hàng nhanh."
+      },
+      b: {
+        name: "B · Chia Đôi Màn Hình (Bill Đang Phục Vụ làm Trọng Tâm)",
+        tag: "Tập trung Vận hành",
+        why: "Đặt các Bill đang phục vụ tại Spa làm trọng tâm xử lý trực tiếp.",
+        uu: ["Thấy ngay danh sách giường/khách đang làm dịch vụ real-time.", "Nút 'Thu Tiền' 1-click ngay trên từng dòng bill.", "Giảm thao tác chuyển trang."],
+        nhuoc: ["Chỉ số báo cáo tổng quan bị thu nhỏ ở panel bên phải."],
+        hop: "Phù hợp khi Spa có nhiều kỹ thuật viên đang làm dịch vụ đồng thời và lễ tân thu ngân liên tục."
+      },
+      c: {
+        name: "C · Trung Tâm KPI & Phân Phối Tác Vụ Dạng Tab",
+        tag: "Quản Lý & Chiến Lược",
+        why: "Tập trung theo dõi tiến độ KPI doanh số mục tiêu và phân loại tác vụ qua các tab chuyên biệt.",
+        uu: ["Có thanh tiến độ KPI % doanh thu mục tiêu ngày.", "Phân chia rõ ràng 3 tab: Tài chính - KTV - Tồn kho.", "Phù hợp cho Quản lý & Chủ tiệm."],
+        nhuoc: ["Phải chuyển tab để xem thông tin khác nhóm."],
+        hop: "Phù hợp cho quản lý salon xem báo cáo hiệu suất và chỉ tiêu cuối ngày."
+      },
+      d: {
+        name: "D · Phương án A Gọn Chữ (Minimalist Metric)",
+        tag: "Gọn gàng",
+        why: "Lược bỏ mô tả thừa, tập trung tuyệt đối vào con số tài chính.",
+        uu: ["Màn hình thoáng, không rối mắt.", "Tối ưu hiển thị mật độ dữ liệu cao."],
+        nhuoc: ["Người mới cần vài giây làm quen với icon."],
+        hop: "Người dùng thao tác lâu năm thích sự gọn nhẹ."
+      },
+      e: {
+        name: "E · Phương án A Tối Ưu Không Lặp Thông Tin",
+        tag: "Tối ưu Layout",
+        why: "Loại bỏ hoàn toàn lặp lại thông tin giữa Sidebar và Header.",
+        uu: ["Tận dụng 100% diện tích cho vùng làm việc chính.", "Header siêu gọn."],
+        nhuoc: ["Cần bố cục lại khung App Shell gốc."],
+        hop: "Khi muốn refactor giao diện tổng thể của toàn bộ app."
+      }
+    };
+
+    const curOpt = optionMeta[state.v] || optionMeta.a;
+    document.getElementById("wf-opt-name").textContent = curOpt.name;
+    document.getElementById("wf-opt-tag").textContent = curOpt.tag;
+    document.getElementById("wf-opt-why").textContent = curOpt.why;
+    document.getElementById("wf-opt-uu").innerHTML = curOpt.uu.map(x => `<li>${x}</li>`).join("");
+    document.getElementById("wf-opt-nhuoc").innerHTML = curOpt.nhuoc.map(x => `<li>${x}</li>`).join("");
+    document.getElementById("wf-opt-hop").textContent = curOpt.hop;
+
+    // RENDER WIREFRAME CONTENT
+    const mainEl = document.getElementById("wf-design");
+
+    // Handle Mobile Container wrap if requested
+    if (state.kho === "mobile") {
+      mainEl.className = "max-w-sm mx-auto p-2 bg-slate-900 rounded-3xl border-8 border-slate-800 shadow-2xl overflow-hidden my-4";
+    }
+
+    if (state.tt === "dang-tai") {
+      mainEl.innerHTML = `
+        <div class="space-y-6 animate-pulse p-4">
+          <div class="h-28 bg-slate-200 rounded-2xl"></div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="h-24 bg-slate-200 rounded-xl"></div>
+            <div class="h-24 bg-slate-200 rounded-xl"></div>
+            <div class="h-24 bg-slate-200 rounded-xl"></div>
+          </div>
+          <div class="h-48 bg-slate-200 rounded-2xl"></div>
+        </div>
+      `;
+    } else if (state.tt === "rong") {
+      mainEl.innerHTML = `
+        <div class="text-center py-16 space-y-4 bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
+          <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400">
+            <i data-lucide="inbox" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-800">Chưa có dữ liệu phát sinh hôm nay</h3>
+          <p class="text-xs text-slate-500 max-w-sm mx-auto">Hôm nay chưa có giao dịch hoặc hóa đơn nào được chốt. Hãy bấm tạo bill mới để bắt đầu ngày làm việc.</p>
+          <button class="px-4 py-2 bg-indigo-600 text-white rounded-xl font-bold text-xs shadow-xs hover:bg-indigo-700">
+            + Tạo Bill Mới Đầu Tiên
+          </button>
+        </div>
+      `;
+    } else if (state.tt === "loi") {
+      mainEl.innerHTML = `
+        <div class="text-center py-12 bg-rose-50 border border-rose-200 rounded-2xl p-6 space-y-3">
+          <i data-lucide="alert-triangle" class="w-10 h-10 text-rose-500 mx-auto"></i>
+          <h3 class="text-sm font-bold text-rose-800">Không thể kết nối máy chủ dữ liệu</h3>
+          <p class="text-xs text-rose-600">Lỗi nạp danh sách bill từ SQLite / Supabase. Vui lòng kiểm tra lại kết nối mạng.</p>
+          <button onclick="location.reload()" class="px-3 py-1.5 bg-rose-600 text-white rounded-lg text-xs font-bold">Thử lại</button>
+        </div>
+      `;
+    } else {
+      // DEFAULT: DATA STATE (du-lieu)
+      if (state.v === "a" || state.v === "d" || state.v === "e") {
+        mainEl.innerHTML = `
+          <div class="space-y-6">
+            <!-- HEADER BANNER -->
+            <div data-wf-block="1" class="bg-slate-900 text-white p-6 rounded-2xl border border-slate-800 relative overflow-hidden shadow-lg space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-xl font-black text-white flex items-center gap-2">
+                    <span>Xin chào, Lumière Spa</span>
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                  </h2>
+                  <p class="text-xs text-slate-400 mt-1">Hôm nay: <span class="font-bold text-emerald-400">03 bill đang phục vụ</span> tại phòng dịch vụ</p>
+                </div>
+                <button class="px-3 py-1.5 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl hover:bg-amber-400 flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Tạo Bill Mới</span>
+                </button>
+              </div>
+
+              <!-- 3 METRIC COLUMNS -->
+              <div data-wf-block="2" class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 grid grid-cols-3 divide-x divide-slate-800 text-center">
+                <div class="space-y-1 px-2">
+                  <div class="flex items-center justify-center gap-1 text-slate-400 text-xs">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Doanh Thu</span>
+                  </div>
+                  <p class="text-base md:text-xl font-black text-emerald-400 font-mono">12.450.000 đ</p>
+                </div>
+                <div class="space-y-1 px-2">
+                  <div class="flex items-center justify-center gap-1 text-slate-400 text-xs">
+                    <i data-lucide="receipt" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Đơn Chốt</span>
+                  </div>
+                  <p class="text-base md:text-xl font-black text-white font-mono">18 bill</p>
+                </div>
+                <div class="space-y-1 px-2">
+                  <div class="flex items-center justify-center gap-1 text-slate-400 text-xs">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-sky-400"></i>
+                    <span>Tồn Quỹ</span>
+                  </div>
+                  <p class="text-base md:text-xl font-black text-sky-400 font-mono">13.450.000 đ</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- QUICK SHORTCUTS / GRID -->
+            <div data-wf-block="3" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+              <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Lối Tắt Vận Hành</h3>
+              <div class="grid grid-cols-3 md:grid-cols-4 gap-3 text-center">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-amber-400 cursor-pointer group space-y-1.5">
+                  <i data-lucide="shopping-bag" class="w-5 h-5 mx-auto text-amber-600 group-hover:scale-110 transition-transform"></i>
+                  <span class="text-xs font-bold text-slate-800 block">Bán Hàng</span>
+                </div>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-amber-400 cursor-pointer group space-y-1.5">
+                  <i data-lucide="calendar" class="w-5 h-5 mx-auto text-amber-600 group-hover:scale-110 transition-transform"></i>
+                  <span class="text-xs font-bold text-slate-800 block">Đặt Lịch Spa</span>
+                </div>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-amber-400 cursor-pointer group space-y-1.5">
+                  <i data-lucide="users" class="w-5 h-5 mx-auto text-amber-600 group-hover:scale-110 transition-transform"></i>
+                  <span class="text-xs font-bold text-slate-800 block">Tra Khách Hàng</span>
+                </div>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl hover:border-amber-400 cursor-pointer group space-y-1.5">
+                  <i data-lucide="clock" class="w-5 h-5 mx-auto text-amber-600 group-hover:scale-110 transition-transform"></i>
+                  <span class="text-xs font-bold text-slate-800 block">Kết Ca Thu Chi</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 PERFORMANCE COLUMNS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- TOP SERVICES -->
+              <div data-wf-block="4" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                  <h3 class="text-sm font-bold text-slate-800">Top Dịch Vụ Chạy Nhất</h3>
+                  <span class="text-xs font-semibold text-indigo-600 cursor-pointer">Xem tất cả &gt;</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                    <span class="font-bold text-slate-700">1. Chăm sóc da Aqua Peel (6 lượt)</span>
+                    <span class="font-mono font-bold text-amber-600">3.600.000 đ</span>
+                  </div>
+                  <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                    <span class="font-bold text-slate-700">2. Nâng cơ Hifu Toàn Mặt (2 lượt)</span>
+                    <span class="font-mono font-bold text-amber-600">5.000.000 đ</span>
+                  </div>
+                  <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                    <span class="font-bold text-slate-700">3. Massage Cổ Vai Gáy (4 lượt)</span>
+                    <span class="font-mono font-bold text-amber-600">1.400.000 đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KTV REVENUE -->
+              <div data-wf-block="5" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                  <h3 class="text-sm font-bold text-slate-800">Doanh Số Theo Kỹ Thuật Viên</h3>
+                  <span class="text-xs font-semibold text-indigo-600 cursor-pointer">Bảng hoa hồng &gt;</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-[10px]">NA</div>
+                      <span class="font-bold text-slate-700">KTV Nguyễn An</span>
+                    </div>
+                    <span class="font-mono font-bold text-emerald-600">4.800.000 đ</span>
+                  </div>
+                  <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-[10px]">TT</div>
+                      <span class="font-bold text-slate-700">KTV Thu Thảo</span>
+                    </div>
+                    <span class="font-mono font-bold text-emerald-600">3.900.000 đ</span>
+                  </div>
+                  <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[10px]">BN</div>
+                      <span class="font-bold text-slate-700">KTV Bảo Ngọc</span>
+                    </div>
+                    <span class="font-mono font-bold text-emerald-600">2.750.000 đ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOW STOCK WARNING BOX -->
+            <div data-wf-block="6" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-900">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+              <div class="space-y-1">
+                <span class="font-bold block">Cảnh báo tồn kho 2 vật tư sắp hết:</span>
+                <p class="font-mono text-[11px] text-amber-800">
+                  • Serum B5 Restoring: Còn 2 chai (Tối thiểu: 5 chai)<br>
+                  • Kem Ủ Tế J-Cain 10.56%: Còn 1 hũ (Tối thiểu: 3 hũ)
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.v === "b") {
+        mainEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- LEFT 60%: ACTIVE BILLS REALTIME -->
+            <div data-wf-block="1" class="md:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+                  <span>Bill Đang Phục Vụ Tại Spa (03 Khách)</span>
+                </h3>
+                <button class="px-2.5 py-1 bg-indigo-600 text-white font-bold text-xs rounded-lg">+ Tạo Bill</button>
+              </div>
+
+              <div class="space-y-3">
+                <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-slate-900 text-sm">Giường P1-02 • Chị Minh Anh</span>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full font-bold text-[10px]">Đang làm (45p)</span>
+                  </div>
+                  <p class="text-slate-600">Dịch vụ: Aqua Peel Chăm Sóc Da • KTV: Nguyễn An</p>
+                  <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                    <span class="font-mono font-bold text-slate-800">650.000 đ</span>
+                    <button class="px-3 py-1 bg-emerald-600 text-white font-bold rounded-lg text-xs">Thu Tiền</button>
+                  </div>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-slate-900 text-sm">Giường P2-01 • Chị Thu Hương</span>
+                    <span class="px-2 py-0.5 bg-sky-100 text-sky-800 rounded-full font-bold text-[10px]">Chờ thanh toán</span>
+                  </div>
+                  <p class="text-slate-600">Dịch vụ: Massage Cổ Vai Gáy • KTV: Thu Thảo</p>
+                  <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                    <span class="font-mono font-bold text-slate-800">350.000 đ</span>
+                    <button class="px-3 py-1 bg-emerald-600 text-white font-bold rounded-lg text-xs">Thu Tiền</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT 40%: SUMMARY STATS & SHORTCUTS -->
+            <div data-wf-block="2" class="md:col-span-5 space-y-4">
+              <div class="bg-slate-900 text-white p-5 rounded-2xl border border-slate-800 space-y-4">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tổng Quan Thu Chi Hôm Nay</h3>
+                <div class="space-y-2">
+                  <span class="text-xs text-slate-400 block">Doanh Thu Thuần</span>
+                  <p class="text-2xl font-black text-emerald-400 font-mono">12.450.000 đ</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-800">
+                  <div>
+                    <span class="text-slate-400 block">Đơn đã chốt</span>
+                    <span class="font-bold text-white">18 bill</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block">Tồn quỹ</span>
+                    <span class="font-bold text-sky-400">13.450.000 đ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.v === "c") {
+        mainEl.innerHTML = `
+          <div class="space-y-6">
+            <!-- TARGET KPI BAR -->
+            <div data-wf-block="1" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+              <div class="flex justify-between items-center text-xs font-bold">
+                <span class="text-slate-700">Mục Tiêu Doanh Thu Ngày: 12.45M / 15.00M đ</span>
+                <span class="text-indigo-600 font-mono">Đạt 83% KPI</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width: 83%"></div>
+              </div>
+            </div>
+
+            <!-- TAB SWITCHER -->
+            <div data-wf-block="2" class="flex border-b border-slate-200 gap-4 text-xs font-bold">
+              <button class="pb-2 border-b-2 border-indigo-600 text-indigo-600">Tài Chính & Thu Chi</button>
+              <button class="pb-2 text-slate-500 hover:text-slate-800">Vận Hành KTV</button>
+              <button class="pb-2 text-slate-500 hover:text-slate-800">Vật Tư & Tồn Kho</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+              <div class="p-4 bg-white rounded-xl border border-slate-200 text-center space-y-1">
+                <span class="text-xs text-slate-500 block">Tiền Mặt</span>
+                <p class="text-lg font-bold font-mono text-slate-800">3.200.000 đ</p>
+              </div>
+              <div class="p-4 bg-white rounded-xl border border-slate-200 text-center space-y-1">
+                <span class="text-xs text-slate-500 block">Chuyển Khoản / QR</span>
+                <p class="text-lg font-bold font-mono text-emerald-600">8.750.000 đ</p>
+              </div>
+              <div class="p-4 bg-white rounded-xl border border-slate-200 text-center space-y-1">
+                <span class="text-xs text-slate-500 block">Voucher / Giảm Giá</span>
+                <p class="text-lg font-bold font-mono text-amber-600">500.000 đ</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Render Lucide Icons after DOM update
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

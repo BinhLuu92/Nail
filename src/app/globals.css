@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+@import "../../.agents/thestory-design-system/tokens.css";
+@import "../../.agents/thestory-design-system/components.css";
+@import "tailwindcss";
+
+/* Dark mode bật bằng class .dark trên <html> (nút đổi giao diện ở sidebar / header) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --color-surface: var(--bg-card, #ffffff);
+  --color-surface-page: var(--bg-main, #f8fafc);
+  --color-surface-subtle: var(--surface-subtle, #f1f5f9);
+  --color-page: var(--bg-main, #f8fafc);
+  --color-line: var(--border-color, #cbd5e1);
+  --color-line-strong: var(--border-strong, #94a3b8);
+  --color-foreground: var(--text-main, #0f172a);
+  --color-muted: var(--text-muted, #64748b);
+  --color-brand-gold: var(--brand-gold, #2563eb);
+}
+
+@layer base {
+  :root {
+    /* BRIGHT HIGH-CONTRAST LIGHT SAAS PALETTE — Clean, Crisp, Slim Border */
+    --brand-gold: var(--primary, #2563eb);
+    --brand-gold-hover: var(--primary-hover, #1d4ed8);
+    --rose-pearl: #e2e8f0;
+    --rose-pearl-dark: #cbd5e1;
+    --silk-cream: #f8fafc;
+
+    --bg-main: var(--surface-page, #f8fafc);
+    --bg-card: var(--surface, #ffffff);
+    --text-main: var(--ink, #0f172a);
+    --text-muted: var(--ink-muted, #64748b);
+    --border-color: #cbd5e1;
+    --border-strong: #94a3b8;
+    --radius-refined: 0.75rem;
+    --primary-foreground: #ffffff;
+    --item-hover: var(--surface-subtle, #f1f5f9);
+    --button-hover: #f8fafc;
+
+    /* Legacy mapping fallback */
+    --surface-page: #f8fafc;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --border: #cbd5e1;
+    --border-control: #94a3b8;
+    --ink: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+  }
+
+  .dark {
+    /* FORCE BRIGHT CLEAN LIGHT MODE CONTRAST — Remove dark muddy grey overrides */
+    --brand-gold: #2563eb;
+    --brand-gold-hover: #1d4ed8;
+    --rose-pearl: #e2e8f0;
+    --rose-pearl-dark: #cbd5e1;
+    --silk-cream: #f8fafc;
+
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --border-strong: #94a3b8;
+    --primary-foreground: #ffffff;
+    --item-hover: #f1f5f9;
+    --button-hover: #f8fafc;
+
+    --surface-page: #f8fafc;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --border: #cbd5e1;
+    --border-control: #94a3b8;
+    --ink: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
+  }
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans), "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile Screen Refinements (< 640px) — Đồng bộ bộ font size toàn bộ App (hạ 2pt trên mobile) */
+@media (max-width: 639px) {
+  /* Tiêu đề trang (Page Title) 18px (thay vì 24-28px) */
+  .ts-page-header__title, h1 {
+    font-size: 1.125rem !important;
+    line-height: 1.5rem !important;
+    word-break: break-word;
+  }
+  /* Dòng eyebrow 11px */
+  .ts-page-header__eyebrow {
+    font-size: 0.6875rem !important;
+  }
+  .ts-page-header {
+    padding: 0.75rem 1rem !important;
+    gap: 0.5rem !important;
+  }
+  /* Thẻ card padding gọn 12px */
+  .ts-card {
+    padding: 0.75rem !important;
+  }
+  /* Số KPI / Stat 18px (thay vì 24-28px) */
+  .ts-stat__value {
+    font-size: 1.125rem !important;
+    line-height: 1.5rem !important;
+    margin: 0.25rem 0 !important;
+  }
+  /* Tiêu đề card, section, modal 13-14px */
+  .ts-section-title, .card-title, .section-title {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+  /* Ẩn các hướng dẫn page trên mobile theo yêu cầu tinh gọn UX */
+  .ts-page-header__meta,
+  .page-desc,
+  .page-subtext,
+  .page-guide-text,
+  .page-instruction {
+    display: none !important;
+  }
+}
+
+/* Desktop Page Header Refinements (>= 640px) — Thu gọn khoảng cách padding thừa trên desktop */
+@media (min-width: 640px) {
+  .ts-page-header {
+    padding: 0.875rem 1.25rem !important;
+    gap: 0.75rem !important;
+  }
+  .ts-page-header__title {
+    font-size: 1.25rem !important;
+    line-height: 1.75rem !important;
+  }
+  .ts-page-header__eyebrow {
+    margin-bottom: 0.125rem !important;
+  }
+  .ts-page-header__meta {
+    margin-top: 0.125rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+}
+
+/* Elegant Beauty Salon Font */
+.font-beauty {
+  font-family: var(--font-sans), "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer components {
+  /* Card & Table: Viền mảnh slim border 1px tinh tế, dễ nhìn, định hình khối rõ ràng */
+  .ts-card, .ts-table-card, .glass-panel, .fresh-card, .neu-card, .neu-flat, .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+  }
+
+  .ts-table {
+    border-collapse: collapse;
+  }
+
+  .ts-table th {
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ts-table td {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ts-stat {
+    border: 1px solid var(--border-color);
+    padding: 0.875rem 1rem !important;
+    border-radius: 0.875rem !important;
+  }
+
+  .ts-stat__value {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+    margin: 0.375rem 0 !important;
+  }
+
+  .ts-stat__label {
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .ts-stat__foot {
+    padding-top: 0.5rem !important;
+    margin-top: 0.25rem !important;
+    font-size: 0.6875rem !important;
+  }
+
+  .ts-chip-icon {
+    width: 2rem !important;
+    height: 2rem !important;
+    border-radius: 0.625rem !important;
+  }
+
+  .ts-chip-icon svg {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+
+  .fresh-panel, .neu-inset {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+  }
+
+  /*
+   * Nút — bốn dạng dùng chung (button.md):
+   *  .btn-primary   hành động chính duy nhất của khu (vàng gold đặc)
+   *  .btn-outline   mặc định cho nút phụ
+   *  .btn-danger    xoá / từ chối / hoàn tiền (nền hồng mờ, chữ hồng đậm)
+   *  .btn-ghost     hành động phụ trong hàng
+   * Kích thước (px/py/w-full) vẫn đặt bằng utility ở từng nút.
+   */
+  .btn, .btn-primary, .btn-outline, .btn-danger, .btn-ghost,
+  .fresh-btn-primary, .neu-button-primary, .fresh-btn-secondary, .neu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-primary, .fresh-btn-primary, .neu-button-primary {
+    background-color: var(--brand-gold);
+    color: var(--primary-foreground);
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover, .fresh-btn-primary:hover, .neu-button-primary:hover {
+    background-color: var(--brand-gold-hover);
+  }
+
+  .btn-outline, .fresh-btn-secondary, .neu-button {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-outline:hover, .fresh-btn-secondary:hover, .neu-button:hover {
+    background-color: var(--button-hover);
+  }
+
+  .btn-danger {
+    background-color: rgb(244 63 94 / 0.1);
+    color: #be123c;
+    border: 1px solid transparent;
+  }
+  .btn-danger:hover {
+    background-color: rgb(244 63 94 / 0.16);
+  }
+  .dark .btn-danger {
+    color: #fb7185;
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+  }
+  .btn-ghost:hover {
+    background-color: rgb(0 0 0 / 0.05);
+    color: var(--text-main);
+  }
+
+  .btn:disabled, .btn-primary:disabled, .btn-outline:disabled, .btn-danger:disabled, .btn-ghost:disabled,
+  .fresh-btn-primary:disabled, .fresh-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Ô nhập: viền token thường, màu nhấn chỉ lúc focus */
+  .fresh-input, .neu-input {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.75rem;
+    color: var(--text-main);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .fresh-input:focus, .neu-input:focus {
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 2px rgb(212 175 55 / 0.2);
+    outline: none;
+  }
+}
+
+/* Table Headings & Inputs Theme Overrides */
+table th {
+  color: var(--text-muted);
+  background-color: var(--bg-main);
+}
+
+/* Thanh cuộn 4px, ẩn tới khi rê vào (tokens.css của skill) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+*:hover {
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+/* Toast & hộp xác nhận dùng chung (src/components/ui) — chuyển động theo overlay.md */
+@keyframes ths-toast-in-bottom {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ths-toast-in-top {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ths-dialog-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ths-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ths-toast {
+  animation: ths-toast-in-top 300ms ease-out both;
+}
+@media (min-width: 640px) {
+  .ths-toast {
+    animation-name: ths-toast-in-bottom;
+  }
+}
+.ths-toast[data-state='closing'] {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+.ths-dialog {
+  animation: ths-dialog-in 150ms ease-out both;
+}
+.ths-overlay {
+  animation: ths-fade-in 150ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ths-toast, .ths-dialog {
+    animation-name: ths-fade-in;
+  }
+}
+
+/* All prices/amounts use Be Vietnam Pro with tabular-nums for aligned digits */
+.font-mono, [class*="mono"], .price-amount, td.text-right, [data-type="amount"] {
+  font-family: var(--font-sans), "Be Vietnam Pro", system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+input[type="number"] {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}

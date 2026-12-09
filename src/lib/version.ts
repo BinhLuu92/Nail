@@ -1,0 +1,1 @@
+export const APP_VERSION = 'v2.75.0-20261209_104300'
